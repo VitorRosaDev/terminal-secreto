@@ -1,0 +1,259 @@
+/* Tema "CRT de fósforo". As cores de temperatura mudam uma única variável (--heat),
+   e a informação nunca depende só dela: o texto sempre diz a faixa. */
+:root {
+  --bg: #010603;
+  --panel: #031008;
+  --phosphor: #7dff9e;
+  --phosphor-dim: #55c877;
+  --line: #1f6b3a;
+  --focus: #eaffef;
+  --heat: var(--phosphor);
+  --font: 'VT323', ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  color: var(--phosphor);
+  font-family: var(--font);
+  font-size: 1.375rem;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  text-shadow: 0 0 6px rgb(125 255 158 / 45%);
+}
+
+/* Linhas de varredura: decorativas, por cima de tudo e sem capturar cliques. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 22%) 2px 3px);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a.button,
+.skip-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  color: var(--phosphor);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-decoration: none;
+  text-shadow: inherit;
+}
+
+button:hover:not(:disabled),
+a.button:hover,
+button[aria-pressed='true'],
+button[data-on] {
+  color: var(--bg);
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+  text-shadow: none;
+}
+
+.bar,
+.screen {
+  width: min(100%, 46rem);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.bar > a {
+  margin-right: auto;
+}
+
+.languages {
+  display: flex;
+  gap: 4px;
+}
+
+.screen {
+  padding: clamp(16px, 5vw, 36px);
+  background: radial-gradient(ellipse at center, #072614 0%, var(--panel) 55%, #020b05 100%);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 60px rgb(0 0 0 / 70%),
+    0 0 32px rgb(49 255 111 / 12%);
+}
+
+/* Temperatura do último palpite. */
+[data-heat='frozen'] {
+  --heat: #86cfff;
+}
+[data-heat='cold'] {
+  --heat: #8df3e6;
+}
+[data-heat='warm'] {
+  --heat: #e4ff6e;
+}
+[data-heat='hot'] {
+  --heat: #ffc247;
+}
+[data-heat='burning'] {
+  --heat: #ff8466;
+}
+[data-heat='hit'] {
+  --heat: #eaffef;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 11vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+/* Cursor de bloco. O texto alternativo vazio tira o enfeite do leitor de tela. */
+h1::after {
+  content: '█' / '';
+  margin-left: 0.15em;
+  font-size: 0.7em;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+h2 {
+  margin: 24px 0 8px;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+p {
+  margin: 12px 0;
+}
+
+.dim {
+  color: var(--phosphor-dim);
+}
+
+form {
+  margin-top: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 12px;
+  font-size: 1.75rem;
+  color: var(--phosphor);
+  caret-color: var(--phosphor);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.prompt input[aria-invalid='true'] {
+  border: 2px dashed #ffc247;
+}
+
+.prompt button {
+  min-height: 48px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.status {
+  min-height: 5.5rem;
+  margin: 16px 0 8px;
+}
+
+.status p {
+  margin: 0;
+}
+
+.headline {
+  min-height: 2.4rem;
+  font-size: 2.25rem;
+  color: var(--heat);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--heat) 60%, transparent);
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+  height: 18px;
+}
+
+.meter span {
+  border: 1px solid var(--line);
+  transition:
+    background-color 200ms,
+    box-shadow 200ms;
+}
+
+.meter span[data-on] {
+  background: var(--heat);
+  border-color: var(--heat);
+  box-shadow: 0 0 8px var(--heat);
+}
+
+/* Sem rolagem própria: uma área rolável exigiria foco e atalhos só para ela. */
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 3ch 5ch 1fr auto;
+  gap: 1ch;
+  padding: 2px 0;
+  border-bottom: 1px dashed var(--line);
+  color: var(--heat);
+  font-size: 1.25rem;
+}
+
+footer {
+  width: min(100%, 46rem);
+  font-size: 1.125rem;
+  text-align: center;
+}

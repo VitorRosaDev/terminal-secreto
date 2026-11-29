@@ -1,31 +1,80 @@
-<!DOCTYPE html>
-<html lang="pt BR">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" data-i18n-attr="content|meta.description" />
+    <meta name="theme-color" content="%THEME_COLOR%" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>GUESSGAME</title>
-</head>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="%SITE_TITLE%" data-i18n-attr="content|meta.title" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" data-i18n-attr="content|meta.description" />
+    <meta property="og:locale" content="pt_BR" data-i18n-attr="content|meta.ogLocale" />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%OG_IMAGE_ALT%" data-i18n-attr="content|meta.ogImageAlt" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-<body>
-    <div class="container">
-        <div class="container__conteudo">
-            <img src="./img/robot.png" alt="robô mergulhador" class="container__imagem-robo" />
-            <div class="container__informacoes">
-                <img src="./img/trophy.png" alt="ícone de um troféu" />
-                 <div class="container__texto">
-                    <h1>Você <span class="container__texto-azul">acertou!</span></h1>
-                    <h2>Você descobriu o número secreto!</h2>
-                </div>
-            </div>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#screen" data-i18n="nav.skip">Pular para o jogo</a>
+
+    <nav class="bar" aria-label="Navegação e preferências" data-i18n-attr="aria-label|nav.settings">
+      <a class="button" href="%PORTFOLIO_URL%"><span aria-hidden="true">&lt;&nbsp;</span><span data-i18n="nav.portfolio">Portfólio</span></a>
+      <div class="languages" role="group" aria-label="Idioma" data-i18n-attr="aria-label|nav.language">
+        <button type="button" data-lang="pt-BR" lang="pt-BR" aria-label="PT, português" aria-pressed="true" data-needs-js disabled>PT</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false" data-needs-js disabled>EN</button>
+      </div>
+      <button type="button" id="sound" data-needs-js disabled>Som: desligado</button>
+    </nav>
+
+    <main class="screen" id="screen" tabindex="-1" data-heat="none">
+      <h1 data-i18n="page.heading">TERMINAL SECRETO</h1>
+      <p class="dim" data-i18n="page.boot">SISTEMA PRONTO. UM NÚMERO FOI CIFRADO.</p>
+      <p id="rules">Descubra o número secreto entre 1 e 5000. Cada palpite diz a direção e a temperatura.</p>
+      <noscript>
+        <p>Este jogo precisa de JavaScript para rodar.</p>
+        <p lang="en">This game needs JavaScript to run.</p>
+      </noscript>
+
+      <div class="actions">
+        <button type="button" id="start" data-needs-js disabled>Iniciar jogo</button>
+      </div>
+
+      <form id="form" novalidate hidden>
+        <label for="guess" data-i18n="form.label">Seu palpite</label>
+        <div class="prompt">
+          <span aria-hidden="true">&gt;</span>
+          <input id="guess" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="send" aria-describedby="detail" />
+          <button type="submit" data-i18n="form.submit">Enviar</button>
         </div>
-    </div>
-    <script src="app.js" defer></script>
-</body>
+        <div class="actions">
+          <button type="button" id="quit" data-i18n="form.quit">Desistir</button>
+        </div>
+      </form>
 
+      <div class="status" role="status">
+        <p class="headline" id="headline"></p>
+        <p id="detail">Aguardando comando.</p>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+
+      <section aria-labelledby="history-title">
+        <h2 id="history-title" data-i18n="history.title">Histórico</h2>
+        <p class="dim" id="history-empty" data-i18n="history.empty">Nenhum palpite ainda.</p>
+        <ol id="history" reversed></ol>
+      </section>
+    </main>
+
+    <footer class="dim">
+      <p data-i18n="page.credit">Versão 2 de um exercício de lógica de programação, refeita do zero.</p>
+    </footer>
+  </body>
 </html>
