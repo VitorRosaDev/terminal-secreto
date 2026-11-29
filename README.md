@@ -84,21 +84,21 @@ scripts/            imagens, capturas e Lighthouse
 
 ## Qualidade medida
 
-Medição local em 29/11/2026, build de produção servido por `vite preview`:
+Medição em 29/11/2026, no site publicado e antes disso na prévia local (`vite preview`):
 
-| Critério | Meta | Medido |
-|---|---|---|
-| Lighthouse mobile, performance | ≥ 90 | 100 em 7 de 9 execuções; 72 em 2 (ver abaixo) |
-| Lighthouse mobile, acessibilidade | ≥ 95 | 100 |
-| LCP (simulado) | ≤ 2,5 s | cerca de 0,76 s |
-| CLS | ≤ 0,1 | até 0,048 |
-| Transferência inicial | ≤ 1,5 MB | cerca de 28 kB |
+| Critério | Meta | Publicado (3 execuções) | Local |
+|---|---|---|---|
+| Lighthouse mobile, performance | ≥ 90 | 100 | 100 em 7 de 9 execuções; 72 em 2 |
+| Lighthouse mobile, acessibilidade | ≥ 95 | 100 | 100 |
+| LCP (simulado) | ≤ 2,5 s | cerca de 0,77 s | cerca de 0,76 s |
+| CLS | ≤ 0,1 | 0,048 | até 0,048 |
+| Transferência inicial | ≤ 1,5 MB | cerca de 27 kB | cerca de 28 kB |
 
-As duas execuções com 72 ocorreram num mesmo lote, com cerca de 1,9 s de bloqueio da thread principal. Não se repetiram nos dois lotes seguintes e a causa não foi identificada.
+As duas execuções locais com 72 ocorreram num mesmo lote, com cerca de 1,9 s de bloqueio da thread principal. Não se repetiram depois e a causa não foi identificada.
 
 Os testes automatizados cobrem teclado, foco visível, ausência de rolagem horizontal em 360 px e 1280 px, `prefers-reduced-motion`, funcionamento sem JavaScript e as regras automáticas do axe.
 
-**Não verificado:** INP (depende de interação real), medição no site publicado, Firefox e Safari, aparelho físico, leitor de tela e o som ao ouvido.
+**Não verificado:** INP (depende de interação real), Firefox e Safari, aparelho físico, leitor de tela e o som ao ouvido.
 
 **Limites conhecidos:** o jogo roda inteiro no navegador, então quem abrir as ferramentas de desenvolvimento consegue descobrir o número. A troca de idioma é feita no cliente: não há página em inglês indexável, e a prévia de link compartilhado sai em português.
 
