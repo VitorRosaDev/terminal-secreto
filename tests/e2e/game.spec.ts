@@ -146,7 +146,11 @@ test('movimento reduzido: nenhuma animação em execução', async ({ page }) =>
   expect(await running()).toBe(0);
 });
 
-test('metadados, arquivos públicos, link do portfólio e peso inicial', async ({ page, request }) => {
+test('metadados, arquivos públicos, link do portfólio e peso inicial', async ({
+  page,
+  request,
+  baseURL,
+}) => {
   const sizes: Promise<number>[] = [];
   const hosts = new Set<string>();
   page.on('requestfinished', (finished) => {
@@ -159,7 +163,8 @@ test('metadados, arquivos públicos, link do portfólio e peso inicial', async (
   test.info().annotations.push({ type: 'transferência inicial', description: `${total} bytes` });
   console.log(`transferência inicial: ${(total / 1024).toFixed(1)} KiB em ${sizes.length} respostas`);
   expect(total).toBeLessThanOrEqual(1_500_000);
-  expect([...hosts]).toEqual(['localhost:4173']);
+  // Nenhuma requisição a terceiros.
+  expect([...hosts]).toEqual([new URL(baseURL as string).host]);
 
   const content = (selector: string) => page.locator(selector).getAttribute('content');
   expect(await content('meta[name="description"]')).toBeTruthy();

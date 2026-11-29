@@ -6,7 +6,7 @@ Vite, TypeScript e Vitest, sem framework.
 
 > **English:** a number guessing game on a retro phosphor terminal. Typed state machine, hot/cold feedback, PT/EN interface, full keyboard support. Built with Vite and TypeScript, no framework. Run with `npm install && npm run dev`.
 
-Publicação prevista: `https://vitorrosadev.github.io/terminal-secreto/` (a v2 ainda está na branch `refactor/v2`).
+**Jogar:** <https://vitorrosadev.github.io/terminal-secreto/>
 
 ## Antes e depois
 
@@ -104,12 +104,19 @@ Os testes automatizados cobrem teclado, foco visível, ausência de rolagem hori
 
 ## Publicação
 
-O [workflow](.github/workflows/deploy.yml) testa a cada push e só publica a partir da `main`. Siga esta ordem, porque com o Pages ainda lendo a `main` um merge publicaria o código-fonte sem build:
+O [workflow](.github/workflows/deploy.yml) testa a cada push e publica no GitHub Pages a partir da `main`.
 
-1. Renomear o repositório para `terminal-secreto` (a URL antiga do Pages não redireciona).
-2. Em **Settings → Pages**, trocar a origem para **GitHub Actions**.
-3. Fazer o merge de `refactor/v2` na `main`.
-4. Conferir o site publicado e ajustar os links no portfólio, currículo e LinkedIn.
+Em um repositório novo (ou copiado deste), escolha **GitHub Actions** em **Settings → Pages** antes do primeiro push na `main`. Com a origem apontando para a branch, o Pages publicaria o código-fonte sem build.
+
+Para conferir o site publicado (PowerShell):
+
+```powershell
+$env:BASE_URL = 'https://vitorrosadev.github.io/terminal-secreto/'; npx playwright test
+```
+
+```powershell
+node scripts/lighthouse.mjs https://vitorrosadev.github.io/terminal-secreto/
+```
 
 ## Origem e créditos
 

@@ -1,4 +1,5 @@
 // Lighthouse mobile (padrão da ferramenta: rede e CPU simuladas) contra o build de produção.
+// Sem argumento, mede a prévia local; com uma URL, mede o site publicado.
 // Falha se algum critério de pronto não for atendido pela mediana das execuções.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -6,8 +7,9 @@ import lighthouse from 'lighthouse';
 import { preview } from 'vite';
 
 const RUNS = 3;
-const server = await preview({ preview: { port: 4174, strictPort: true } });
-const url = server.resolvedUrls.local[0];
+const target = process.argv[2];
+const server = target ? null : await preview({ preview: { port: 4174, strictPort: true } });
+const url = target ?? server.resolvedUrls.local[0];
 // O Playwright abre o Chrome instalado e expõe a porta de depuração que o Lighthouse usa.
 const PORT = 9333;
 const chrome = await chromium.launch({
@@ -38,7 +40,7 @@ try {
   }
 } finally {
   await chrome.close();
-  await server.close();
+  await server?.close();
 }
 
 const median = (key) => results.map((r) => r[key]).sort((a, b) => a - b)[Math.floor(RUNS / 2)];
